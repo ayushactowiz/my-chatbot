@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nemotron Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">🤖 Nemotron AI</div>
+            </div>
+            <button id="newChatBtn" class="new-chat-btn">
+                <span class="plus-icon">+</span> New Chat
+            </button>
+            <div id="conversationList" class="conversation-list">
+                <!-- Conversations will be loaded here -->
+            </div>
+            <div class="sidebar-footer">
+                <button id="uploadBtn" class="upload-btn">
+                    <span class="upload-icon">📁</span> Upload File
+                </button>
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.json,.parquet" hidden>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-area">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="header-left">
+                        <div class="bot-avatar">🤖</div>
+                        <div>
+                            <h1 id="chatTitle">Nemotron Chatbot</h1>
+                            <span class="status-dot"></span>
+                            <span class="status-text">Online</span>
+                        </div>
+                    </div>
+                    <button id="clearChat" class="clear-btn" title="Clear chat">🗑️</button>
+                </div>
+
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            Hello! I'm Nemotron, your AI assistant. How can I help you today?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <textarea id="userInput" placeholder="Type your message here..." rows="1"></textarea>
+                    <button id="sendBtn" class="send-btn">➤</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Rename Modal -->
+    <div id="renameModal" class="modal-overlay">
+        <div class="modal-content rename-modal">
+            <div class="modal-header">
+                <h3>Rename Chat</h3>
+                <button class="modal-close" id="renameModalClose">&times;</button>
+            </div>
+            <input type="text" id="renameInput" class="rename-input" placeholder="Enter new chat name" maxlength="100">
+            <div class="rename-actions">
+                <button id="renameCancelBtn" class="rename-cancel-btn">Cancel</button>
+                <button id="renameSaveBtn" class="rename-save-btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Upload Modal -->
+    <div id="uploadModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload File</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-icon">📄</div>
+                <p class="drop-text">Drag & drop your file here</p>
+                <p class="drop-or">or</p>
+                <button id="browseBtn" class="browse-btn">Browse Files</button>
+                <p class="supported-formats">Supported: CSV, Excel (.xlsx, .xls), JSON, Parquet</p>
+            </div>
+            <div id="uploadStatus" class="upload-status"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
